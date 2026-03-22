@@ -1,0 +1,62 @@
+{
+  "folders": [
+    { "path": ".", "name": "KAM AI Root" },
+    { "path": "server", "name": "🖥 Server (Node.js)" },
+    { "path": "client", "name": "⚛️ Client (React)" }
+  ],
+  "settings": {
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2,
+    "editor.fontSize": 14,
+    "workbench.colorTheme": "One Dark Pro",
+    "terminal.integrated.fontSize": 13,
+    "files.exclude": {
+      "**/node_modules": true,
+      "**/.git": true
+    },
+    "emmet.includeLanguages": { "javascript": "javascriptreact" }
+  },
+  "extensions": {
+    "recommendations": [
+      "esbenp.prettier-vscode",
+      "dbaeumer.vscode-eslint",
+      "bradlc.vscode-tailwindcss",
+      "mongodb.mongodb-vscode",
+      "ms-vscode.live-server",
+      "zhuangtongfa.material-theme"
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "type": "node",
+        "request": "launch",
+        "name": "▶ Start Server",
+        "cwd": "${workspaceFolder}/server",
+        "program": "${workspaceFolder}/server/index.js",
+        "envFile": "${workspaceFolder}/server/.env",
+        "console": "integratedTerminal"
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Start Server",
+        "type": "shell",
+        "command": "cd server && npm run dev",
+        "group": "build",
+        "presentation": { "panel": "new", "name": "Server" }
+      },
+      {
+        "label": "Start Client",
+        "type": "shell",
+        "command": "cd client && npm run dev",
+        "group": "build",
+        "presentation": { "panel": "new", "name": "Client" }
+      }
+    ]
+  }
+}
